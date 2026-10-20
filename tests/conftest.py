@@ -16,8 +16,11 @@ def payload():
         "destination_airport": "DUS",
         "departure_date": (datetime.now(timezone.utc).date() + timedelta(days=14)).isoformat(),
         "passengers": 2,
+        "vehicle_type": "car",
+        "fuel_type": "e10",
         "consumption_l_per_100km": "6.5",
         "fuel_price_per_liter": "1.80",
+        "include_ground_estimates": False,  # Existing provider tests isolate quotes/fuel.
     }
 
 
@@ -39,9 +42,19 @@ def itinerary():
 @pytest.fixture
 def upstream(itinerary):
     return {
-        "geocode": {"features": [{"geometry": {"coordinates": [13.4, 52.5]}}]},
+        "geocode": {"features": [{"geometry": {"coordinates": [13.4, 52.5]}, "properties": {"country_a": "DEU"}}]},
         "route": {"features": [{"properties": {"summary": {"distance": 560000, "duration": 19801}}}]},
         "flight": {"itineraries": [itinerary], "observed_at": "2026-10-20T10:00:00Z"},
+        "fuel": {
+            "ok": True,
+            "stations": [
+                {"id": "closed", "name": "Closed station", "dist": 0.1, "isOpen": False, "e10": 1.0},
+                {"id": "nearby", "name": "Example station", "street": "Example Street", "houseNumber": "1",
+                 "postCode": "10115", "place": "Berlin", "dist": 0.5, "isOpen": True,
+                 "e5": 1.819, "e10": 1.759, "diesel": 1.649},
+                {"id": "farther", "name": "Farther station", "dist": 2.0, "isOpen": True, "e10": 1.5},
+            ],
+        },
     }
 
 
@@ -54,6 +67,7 @@ def requests_sent():
 def api(monkeypatch, upstream, requests_sent):
     monkeypatch.setenv("ORS_API_KEY", "test-ors-key")
     monkeypatch.setenv("IGNAV_API_KEY", "test-ignav-key")
+    monkeypatch.setenv("TANKER_API_KEY", "test-tanker-key")
 
     def handler(request):
         requests_sent.append(request)
@@ -63,6 +77,8 @@ def api(monkeypatch, upstream, requests_sent):
             key = "geocode"
         elif request.url.host == "api.heigit.org" and request.url.path.endswith("/driving-car"):
             key = "route"
+        elif request.url.host == "creativecommons.tankerkoenig.de" and request.url.path == "/json/list.php":
+            key = "fuel"
         else:
             pytest.fail(f"Unexpected provider URL: {request.url.host}{request.url.path}")
         result = upstream[key]
