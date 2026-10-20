@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteWise — Find your way there</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="{{ url_for('static', path='/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="page-width d-flex justify-content-between align-items-center" aria-label="Main navigation">
+      <a class="brand" href="/app"><span class="brand-mark" aria-hidden="true">↗</span> RouteWise<span class="brand-dot">.</span></a>
+      <a class="docs-link" href="/docs">Explore the API <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="page-width">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A little clarity before you go</p>
+      <h1 id="page-title">Find your way there.</h1>
+      <p class="intro-copy">Compare flying, driving and estimated train and coach fares.<br class="desktop-break"> A clearer starting point for your next journey.</p>
+      <div class="trip-tags"><span>One-way journeys</span><span>Prices in EUR</span><span>1–5 adults</span></div>
+    </section>
+    <div class="row g-4 pb-5 align-items-start" id="comparison">
+      <section class="col-lg-5" aria-labelledby="search-title">
+        <div class="search-panel">
+          <div class="panel-heading"><span class="step-number">01</span><h2 id="search-title">Your journey</h2></div>
+          {% if errors %}
+          <div class="alert alert-danger" role="alert">
+            <strong>Please check your details.</strong>
+            <ul class="mb-0 mt-2">
+              {% for error in errors %}<li><a href="#{{ error.field }}">{{ error.field | replace('_', ' ') | capitalize }}</a>: {{ error.message }}</li>{% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+          <form action="/app#comparison" method="post">
+            <div class="mb-3">
+              <label class="form-label" for="start">From</label>
+              <input class="form-control" id="start" name="start" value="{{ values.get('start', '') }}" placeholder="Berlin, Germany" required maxlength="200">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="end">To</label>
+              <input class="form-control" id="end" name="end" value="{{ values.get('end', '') }}" placeholder="Düsseldorf, Germany" required maxlength="200">
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-7">
+                <label class="form-label" for="departure_date">Departure date</label>
+                <input class="form-control" type="date" id="departure_date" name="departure_date" min="{{ today }}" value="{{ values.get('departure_date', '') }}" required>
+              </div>
+              <div class="col-5">
+                <label class="form-label" for="passengers">Adults</label>
+                <input class="form-control" type="number" id="passengers" name="passengers" min="1" max="5" step="1" value="{{ values.get('passengers', 1) }}" required>
+              </div>
+            </div>
+            <fieldset class="form-section">
+              <legend>For the flight search</legend>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label" for="origin_airport">Origin airport</label>
+                  <input class="form-control airport-input" id="origin_airport" name="origin_airport" value="{{ values.get('origin_airport', '') }}" placeholder="BER" minlength="3" maxlength="3" pattern="[A-Za-z]{3}" required aria-describedby="airport-help">
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="destination_airport">Destination airport</label>
+                  <input class="form-control airport-input" id="destination_airport" name="destination_airport" value="{{ values.get('destination_airport', '') }}" placeholder="DUS" minlength="3" maxlength="3" pattern="[A-Za-z]{3}" required aria-describedby="airport-help">
+                </div>
+              </div>
+              <p class="form-text" id="airport-help">Use three-letter codes for airports serving your journey. Airport transport is excluded.</p>
+            </fieldset>
+            <fieldset class="form-section">
+              <legend>For the drive</legend>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label" for="vehicle_type">Vehicle preset</label>
+                  <select class="form-select" id="vehicle_type" name="vehicle_type">
+                    <option value="car" {% if values.get('vehicle_type', 'car') == 'car' %}selected{% endif %}>Car · 7 L/100 km</option>
+                    <option value="van" {% if values.get('vehicle_type') == 'van' %}selected{% endif %}>Van · 10 L/100 km</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="fuel_type">Fuel</label>
+                  <select class="form-select" id="fuel_type" name="fuel_type">
+                    {% for fuel in ['e10', 'e5', 'diesel'] %}<option value="{{ fuel }}" {% if values.get('fuel_type', 'e10') == fuel %}selected{% endif %}>{{ fuel | upper }}</option>{% endfor %}
+                  </select>
+                </div>
+              </div>
+              <p class="form-text">Broad consumption presets. Fuel price uses the nearest open station within 5 km of your origin in Germany.</p>
+              <details class="override-settings" {% if values.get('consumption_l_per_100km') or values.get('fuel_price_per_liter') %}open{% endif %}>
+                <summary>I know my consumption or fuel price</summary>
+                <div class="row g-3 mt-0">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="consumption_l_per_100km">Consumption (L/100 km)</label>
+                    <input class="form-control" type="number" id="consumption_l_per_100km" name="consumption_l_per_100km" step="any" min="0.01" max="50" placeholder="Use preset" value="{{ values.get('consumption_l_per_100km', '') }}">
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="fuel_price_per_liter">Fuel price (€/L)</label>
+                    <input class="form-control" type="number" id="fuel_price_per_liter" name="fuel_price_per_liter" step="any" min="0.001" max="20" placeholder="Look up automatically" value="{{ values.get('fuel_price_per_liter', '') }}">
+                  </div>
+                </div>
+                <p class="form-text mb-0">Both are optional. A manual price skips the fuel-price lookup.</p>
+              </details>
+            </fieldset>
+            <div class="form-check mt-3">
+              <input class="form-check-input" type="checkbox" id="include_ground_estimates" name="include_ground_estimates" value="true" {% if values.get('include_ground_estimates') %}checked{% endif %} aria-describedby="estimate-help">
+              <label class="form-check-label" for="include_ground_estimates">Include train &amp; coach fare guesses</label>
+            </div>
+            <p class="form-text" id="estimate-help">German endpoints, 100–800 road km. Prices are modelled; services are not checked.</p>
+            <button class="btn btn-primary compare-button w-100" type="submit">Compare my journey <span aria-hidden="true">→</span></button>
+            <p class="submit-note">Provider searches may take a moment. Your results appear after the page reloads.</p>
+          </form>
+        </div>
+      </section>
+      <section class="col-lg-7 results-column" id="results" aria-labelledby="results-title">
+        {% include 'results.html' %}
+      </section>
+    </div>
+  </main>
+  <footer class="page-width site-footer">
+    <span>RouteWise · A backend engineering portfolio project</span>
+    <span>Routes by <a href="https://openrouteservice.org/">openrouteservice / HeiGIT</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+  </footer>
+</body>
+</html>

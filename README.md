@@ -18,7 +18,7 @@ confirmed services or bookable offers.
 - Distance-based train/coach fare estimates, scenario ranges, explicit disclaimers
   and documented research/assumptions, sharing the existing ORS lookup.
 
-This checkpoint is a backend API, usable through Swagger UI. A frontend,
+This checkpoint includes a small HTML comparison page and the backend API.
 PostgreSQL, Redis, Docker and deployment are not implemented yet. Actual train/coach
 timetables, availability and live fares are not integrated.
 
@@ -37,7 +37,12 @@ Set `ORS_API_KEY`, `IGNAV_API_KEY` and `TANKER_API_KEY` in your local `.env`, th
 python -m uvicorn main:app --reload
 ```
 
-Open http://127.0.0.1:8000/docs. Expand `POST /compare` and click **Try it out**.
+Open **http://127.0.0.1:8000/app** for the comparison page. It uses Jinja2 templates,
+Bootstrap CSS and an ordinary form submission/page reload. No frontend build or
+JavaScript framework is needed. Read [the frontend guide](docs/frontend-guide.md)
+to follow a request through the new files. The JSON health check remains at `/`.
+
+For Swagger, open http://127.0.0.1:8000/docs. Expand `POST /compare` and click **Try it out**.
 Each input has its own field, just like `/driving-route`; no JSON editing is needed.
 Use these example values, replacing the date with a supported future departure date:
 
@@ -271,8 +276,7 @@ credential-bearing URLs or commit real provider response captures without review
 
 ## Suggested commit checkpoint
 
-`Add documented train and coach fare estimates using shared ORS distances`
+`Add server-rendered comparison page with Bootstrap and Jinja2`
 
-Review the diff and run the tests before committing. The earlier fuel-price
-checkpoint is also still present in the working tree if it has not been committed.
-Next checkpoint: a simple comparison page using these same services.
+Review the diff, try the page and run the tests before committing.
+Next checkpoint: Docker, CI and deployment preparation with API quota protection.

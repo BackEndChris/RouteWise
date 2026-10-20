@@ -1,0 +1,55 @@
+{% if result is not none %}
+  <div class="results-heading"><p class="eyebrow">Your comparison</p><h2 id="results-title">{{ values.get('start') }} <span aria-hidden="true">→</span> {{ values.get('end') }}</h2>
+    <p class="muted">{{ values.get('departure_date') }} · {{ values.get('passengers') }} adult{% if values.get('passengers') | string != '1' %}s{% endif %} · one way</p>
+  </div>
+  {% if result.issues %}
+  <div class="alert alert-warning" role="status">
+    <strong>{% if result.options %}Some results are unavailable.{% else %}We couldn’t complete this comparison.{% endif %}</strong>
+    <ul class="mb-0 mt-2">{% for issue in result.issues %}<li>{{ issue.message }}</li>{% endfor %}</ul>
+    {% if not result.options %}<p class="mb-0 mt-2">Check the details on the left and try again.</p>{% endif %}
+  </div>
+  {% endif %}
+  {% if result.options %}<p class="ranking-note">{{ result.ranking_note }}</p>{% endif %}
+  {% for option in result.options %}
+  <article class="option-card">
+    <div class="option-topline">
+      <div>
+        <span class="price-label {{ option.price_basis }}">{% if option.mode == 'flight' %}Flight quote{% elif option.mode == 'car' %}Fuel estimate{% else %}Educated fare guess{% endif %}</span>
+        <h3>{% if option.mode == 'car' %}Drive{% if option.vehicle_type == 'van' %} · van{% endif %}{% elif option.mode == 'flight' %}Fly{% if option.carrier %} · {{ option.carrier }}{% endif %}{% elif option.mode == 'bus' %}Coach{% else %}Intercity train{% endif %}</h3>
+      </div>
+      <div class="option-price"><strong>€{{ '%.2f' | format(option.total_cost) }}</strong><span>group total</span></div>
+    </div>
+    <div class="option-facts">
+      <span>€{{ '%.2f' | format(option.cost_per_person) }} / person</span>
+      {% if option.duration_minutes is not none %}<span>{{ option.duration_minutes // 60 }}h {{ option.duration_minutes % 60 }}m{% if option.mode == 'car' %} driving{% else %} incl. layovers{% endif %}</span>{% else %}<span>Journey time unavailable</span>{% endif %}
+      {% if option.mode == 'flight' %}<span>{{ option.departure_airport }} → {{ option.arrival_airport }} · {{ option.stops }} stop{% if option.stops != 1 %}s{% endif %}</span>{% endif %}
+    </div>
+    {% if option.price_basis == 'distance_estimate' %}
+    <div class="fare-range">
+      <strong>Planning range: €{{ '%.2f' | format(option.estimated_total_range.low) }}–€{{ '%.2f' | format(option.estimated_total_range.high) }} total</strong>
+      <span>€{{ '%.2f' | format(option.estimated_per_person_range.low) }}–€{{ '%.2f' | format(option.estimated_per_person_range.high) }} per person</span>
+      <p>Supply, demand and other factors affect ticket prices. Actual fares may fall outside this range. Service availability has not been checked.</p>
+    </div>
+    {% elif option.mode == 'car' %}
+    <p class="option-note">{{ option.distance_km | round(1) }} km · {{ option.consumption_l_per_100km }} L/100 km · €{{ option.fuel_price.price_per_liter }}/L</p>
+    {% if option.fuel_price.source == 'tankerkoenig' %}<p class="option-note">{{ option.fuel_price.station.name }} · {{ option.fuel_price.station.address }}<br>{{ option.fuel_price.attribution }} · fetched {{ option.fuel_price.retrieved_at.strftime('%Y-%m-%d %H:%M UTC') }}{% if option.fuel_price.cached %} (cached){% endif %}</p>{% else %}<p class="option-note">Using your manual fuel price.</p>{% endif %}
+    {% elif option.mode == 'flight' %}
+    <p class="option-note">Checked baggage: {% if option.checked_bags is none %}not provided{% else %}{{ option.checked_bags }}{% endif %}. Airport access and security time are excluded.</p>
+    {% endif %}
+    <details class="assumptions">
+      <summary>Cost breakdown &amp; assumptions</summary>
+      <dl>{% for name, amount in option.cost_breakdown.items() %}<div><dt>{{ name | replace('_', ' ') | capitalize }}</dt><dd>€{{ '%.2f' | format(amount) }}</dd></div>{% endfor %}</dl>
+      <ul>{% for assumption in option.assumptions %}<li>{{ assumption }}</li>{% endfor %}</ul>
+    </details>
+  </article>
+  {% endfor %}
+{% else %}
+  <div class="empty-results">
+    <div class="journey-illustration" aria-hidden="true"><span>A</span><div class="journey-line"></div><span>B</span></div>
+    <p class="eyebrow">More ways to get there</p>
+    <h2 id="results-title">One journey.<br>A few possibilities.</h2>
+    <p>Start with your locations and travel date. We’ll bring the costs together, with the assumptions alongside them.</p>
+    <div class="mode-list"><span>Drive</span><span>Fly</span><span>Train</span><span>Coach</span></div>
+    <div class="expectation-note"><strong>A comparison, with context.</strong><p>Driving shows fuel costs. Flights show provider quotes. Train and coach prices are educated guesses for budget planning, not live tickets.</p></div>
+  </div>
+{% endif %}
