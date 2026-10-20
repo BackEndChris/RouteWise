@@ -15,6 +15,7 @@ def get_driving_option(
     end: str,
     consumption_l_per_100km: float,
     fuel_price_per_liter: float,
+    passengers: int,
 ):
     route = get_driving_route(start, end)
 
@@ -24,9 +25,19 @@ def get_driving_option(
         fuel_price_per_liter=fuel_price_per_liter,
     )
 
+    cost_per_person = fuel_cost / passengers
+
+    total_duration_minutes = (
+        route["duration_hours"] * 60
+        + route["duration_minutes"]
+    )
+
     return {
+        "mode": "car",
         "distance_km": route["distance_km"],
-        "duration_hours": route["duration_hours"],
-        "duration_minutes": route["duration_minutes"],
+        "duration_minutes": total_duration_minutes,
+        "total_cost": fuel_cost,
+        "cost_per_person": round(cost_per_person, 2),
+        "passengers": passengers,
         "fuel_cost": fuel_cost,
     }
