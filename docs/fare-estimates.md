@@ -5,6 +5,10 @@ fare dataset, fitted predictor or evidence of what tickets "usually" cost**.
 Public pages were read during development. RouteWise does not scrape them or make
 requests to DB/FlixBus when serving comparisons. No new supplier API is needed.
 
+An expanded, documentation-only [20-destination evidence panel](fare-study/README.md)
+started on 22 October 2026. It preserves missing/stale observations and separates
+promotional minima from dated departures. It has not changed these model coefficients.
+
 ## Published examples and ORS distances
 
 Distances below came from live ORS driving-car requests for the named German

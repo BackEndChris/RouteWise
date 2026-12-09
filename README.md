@@ -1,5 +1,9 @@
 # RouteWise: travel cost comparison
 
+Fare-model evidence: the documentation-only [20-destination German fare panel](docs/fare-study/README.md)
+contains a route manifest, dated observations, missing/stale-source flags and
+[initial findings](docs/fare-study/findings.md). The study does not change live estimates.
+
 A Python/FastAPI portfolio project comparing one-way flight quotes, driving fuel
 costs and educated train/coach fare guesses. Users can select a vehicle consumption
 preset and automatically look up current German station prices, or enter their own

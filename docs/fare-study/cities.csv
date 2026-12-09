@@ -1,0 +1,21 @@
+city_id,city,panel_group,source_rank,metric,reference_year,source_url
+berlin,Berlin,high,1,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+muenchen,München,high,2,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+hamburg,Hamburg,high,3,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+frankfurt,Frankfurt am Main,high,4,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+koeln,Köln,high,5,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+duesseldorf,Düsseldorf,high,6,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+stuttgart,Stuttgart,high,7,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+dresden,Dresden,high,8,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+nuernberg,Nürnberg,high,9,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+leipzig,Leipzig,high,10,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+langenhagen,Langenhagen,lower,91,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+ratingen,Ratingen,lower,92,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+goerlitz,Görlitz,lower,93,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+rosenheim,Rosenheim,lower,94,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+ludwigsburg,Ludwigsburg,lower,95,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+dachau,Dachau,lower,96,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+esslingen,Esslingen am Neckar,lower,97,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+kehl,Kehl,lower,98,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+cottbus,Cottbus,lower,99,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf
+tuebingen,Tübingen,lower,100,overnight_stays_in_published_100_city_panel,2024,https://schollen-hotelberatung.de/wp-content/uploads/2025/09/Top100-Staedte-und-Ferienstandorte-2025.pdf

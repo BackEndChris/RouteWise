@@ -1,0 +1,142 @@
+{
+  "berlin": {
+    "coordinates": [
+      13.407032,
+      52.524932
+    ],
+    "country_code": "DEU"
+  },
+  "muenchen": {
+    "coordinates": [
+      11.544467,
+      48.152126
+    ],
+    "country_code": "DEU"
+  },
+  "hamburg": {
+    "coordinates": [
+      10.007046,
+      53.576158
+    ],
+    "country_code": "DEU"
+  },
+  "frankfurt": {
+    "coordinates": [
+      8.584764,
+      50.041821
+    ],
+    "country_code": "DEU"
+  },
+  "koeln": {
+    "coordinates": [
+      7.002998,
+      50.928344
+    ],
+    "country_code": "DEU"
+  },
+  "duesseldorf": {
+    "coordinates": [
+      6.801324,
+      51.226297
+    ],
+    "country_code": "DEU"
+  },
+  "stuttgart": {
+    "coordinates": [
+      9.11924,
+      48.70631
+    ],
+    "country_code": "DEU"
+  },
+  "dresden": {
+    "coordinates": [
+      13.731021,
+      51.055604
+    ],
+    "country_code": "DEU"
+  },
+  "nuernberg": {
+    "coordinates": [
+      11.116223,
+      49.342418
+    ],
+    "country_code": "DEU"
+  },
+  "leipzig": {
+    "coordinates": [
+      12.404024,
+      51.341053
+    ],
+    "country_code": "DEU"
+  },
+  "langenhagen": {
+    "coordinates": [
+      9.735693,
+      52.444133
+    ],
+    "country_code": "DEU"
+  },
+  "ratingen": {
+    "coordinates": [
+      6.831527,
+      51.295678
+    ],
+    "country_code": "DEU"
+  },
+  "goerlitz": {
+    "coordinates": [
+      14.973005,
+      51.15132
+    ],
+    "country_code": "DEU"
+  },
+  "rosenheim": {
+    "coordinates": [
+      12.116299,
+      47.853616
+    ],
+    "country_code": "DEU"
+  },
+  "ludwigsburg": {
+    "coordinates": [
+      9.195073,
+      48.89912
+    ],
+    "country_code": "DEU"
+  },
+  "dachau": {
+    "coordinates": [
+      11.439408,
+      48.260456
+    ],
+    "country_code": "DEU"
+  },
+  "esslingen": {
+    "coordinates": [
+      9.315444,
+      48.73655
+    ],
+    "country_code": "DEU"
+  },
+  "kehl": {
+    "coordinates": [
+      7.81248,
+      48.583761
+    ],
+    "country_code": "DEU"
+  },
+  "cottbus": {
+    "coordinates": [
+      14.326664,
+      51.762889
+    ],
+    "country_code": "DEU"
+  },
+  "tuebingen": {
+    "coordinates": [
+      9.059097,
+      48.523078
+    ],
+    "country_code": "DEU"
+  }
+}
