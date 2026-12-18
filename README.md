@@ -1,14 +1,24 @@
 # RouteWise: travel cost comparison
 
-Fare-model evidence: the documentation-only [20-destination German fare panel](docs/fare-study/README.md)
-contains a route manifest, dated observations, missing/stale-source flags and
-[initial findings](docs/fare-study/findings.md). The study does not change live estimates.
-
 A Python/FastAPI portfolio project comparing one-way flight quotes, driving fuel
 costs and educated train/coach fare guesses. Users can select a vehicle consumption
 preset and automatically look up current German station prices, or enter their own
 consumption and fuel price. Modelled ticket prices are planning estimates, not
 confirmed services or bookable offers.
+
+**Status: unfinished and no longer actively developed.** The checkpoint described
+below is its final state. The original goal was to compare German rail fares with
+flights and driving costs. Suitable live rail fare data was not available during
+development, so train and coach prices are modelled estimates built from a small
+fare study, not live quotes. This repository is meant to be cloned and run locally;
+it is not hosted. See [Known limitations](#known-limitations) and
+[Development history](#development-history). Quick start:
+[Run locally](#run-locally-powershell-python-313); to run the tests without any
+API keys, see [Tests](#tests).
+
+Fare-model evidence: the documentation-only [20-destination German fare panel](docs/fare-study/README.md)
+contains a route manifest, dated observations, missing/stale-source flags and
+[initial findings](docs/fare-study/findings.md). The study does not change live estimates.
 
 ## Current checkpoint
 
@@ -35,7 +45,17 @@ python -m pip install -r requirements-dev.txt
 if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 ```
 
-Set `ORS_API_KEY`, `IGNAV_API_KEY` and `TANKER_API_KEY` in your local `.env`, then start:
+Set `ORS_API_KEY`, `IGNAV_API_KEY` and `TANKER_API_KEY` in your local `.env`, then start.
+Each provider needs its own account and key:
+
+| Variable | Provider | Used for |
+| --- | --- | --- |
+| `ORS_API_KEY` | [openrouteservice](https://openrouteservice.org/) | Geocoding and driving routes (also the distance basis for train/coach estimates) |
+| `IGNAV_API_KEY` | [Ignav](https://ignav.com/docs/one-way) | One-way flight quotes |
+| `TANKER_API_KEY` | [Tankerkönig](https://creativecommons.tankerkoenig.de/) | Automatic German fuel prices (optional: enter a manual price instead) |
+
+The application starts without keys, but the provider calls return safe error
+messages until they are set. The test suite does not need keys.
 
 ```powershell
 python -m uvicorn main:app --reload
@@ -251,14 +271,14 @@ availability or upstream data licensing. Ignav data provenance remains unverifie
 do not describe it as an established direct airline integration. Public deployment
 also needs request limiting and a spending cap to protect API quotas.
 
-Before the query-input revision, one live BER → DUS comparison for two adults
+Historical note: before the query-input revision, one live BER → DUS comparison for two adults
 returned HTTP 200, one driving option and ten flight options, with no provider
 issues. This confirms provider compatibility for that search, not universal route
 coverage or checkout-price accuracy. The query interface and simplified ticket-only
 comparison are tested with mocked provider responses. The installed
 Starlette test client emits an httpx deprecation warning; tests still pass.
 
-Fuel checkpoint verification: 78 mocked tests passed. Live automatic van/E10 and
+Fuel checkpoint verification (historical; the suite has grown since): the mocked tests passed. Live automatic van/E10 and
 car/diesel driving estimates both returned HTTP 200 with station metadata. The
 second lookup reused cached station data, so only one Tankerkönig request was needed.
 
@@ -278,9 +298,47 @@ Keys belong only in environment variables. `.env` is ignored; `.env.example`
 contains placeholders. Never share live HTTP exception traces containing
 credential-bearing URLs or commit real provider response captures without review.
 
-## Suggested commit checkpoint
+## Known limitations
 
-`Add server-rendered comparison page with Bootstrap and Jinja2`
+- **Rail fares are modelled:** suitable live rail fare data was not available during
+  development. Train and coach prices are distance-based estimates with wide scenario
+  ranges (see [fare research and model rationale](docs/fare-estimates.md)); no timetable,
+  availability or live fare is integrated.
+- **Flight data provenance is unverified:** do not describe the Ignav integration as an
+  established direct airline integration.
+- **No Docker, database, CI test pipeline or deployment setup.** PostgreSQL and Redis
+  are not used. The fuel-price cache and cooldown are in memory, so run a single
+  application worker.
+- **No per-client rate limiting or spending cap.** Each comparison calls paid or quota-limited
+  providers. Only the Tankerkönig fuel lookup has a shared cooldown, so the application
+  is not suitable for public hosting as it stands.
+- **Provider keys travel as URL query parameters** for ORS and Tankerkönig; avoid logging
+  full request URLs (for example by enabling httpx INFO logging) and never share traces
+  that contain them.
+- The comparison page loads Bootstrap from a CDN, so it needs internet access.
 
-Review the diff, try the page and run the tests before committing.
-Next checkpoint: Docker, CI and deployment preparation with API quota protection.
+## Dependency audit
+
+Dependencies are pinned in `requirements.txt`. To check them against known
+vulnerabilities (the same command runs weekly in
+`.github/workflows/dependency-audit.yml`):
+
+```powershell
+python -m pip install pip-audit
+python -m pip_audit -r requirements.txt
+```
+
+## Development history
+
+| Date | Commit | Milestone |
+| --- | --- | --- |
+| 2026-10-19 | `738c6f4` | Initial driving comparison flow |
+| 2026-10-19 | `b587e39` | Ignore Python cache files |
+| 2026-10-20 | `f3df2f2` | Normalized driving travel option |
+| 2026-10-20 | `95e426a` | Flight and driving comparison with async providers and tests |
+| 2026-10-20 | `7297594` | Automatic fuel pricing, plus train and coach fare estimates |
+| 2026-10-20 | `04eb000` | Server-rendered comparison page with Jinja2 and Bootstrap |
+| 2026-12-09 | `971398a` | Added the 20-destination German fare study (dated observations, route manifest, findings) |
+
+The fare study under `docs/fare-study/` records the research behind the train/coach
+model, including the daily collection attempts and the missing or stale-source flags.
